@@ -1,7 +1,7 @@
-const express = require('express');
-const movimientosController = require('../controllers/movimientos.controller');
+import { Router } from 'express';
+import movimientosController from '../controllers/movimientos.controller.js';
 
-const router = express.Router();
+const router = Router();
 
 router.get('/resumen/alertas', movimientosController.getAlertasYResumen);
 router.get('/', movimientosController.getMovimientos);
@@ -11,4 +11,4 @@ router.put('/:id', movimientosController.updateMovimiento);
 router.patch('/:id', movimientosController.updateMovimiento);
 router.delete('/:id', movimientosController.deleteMovimiento);
 
-module.exports = router;
+export default router;

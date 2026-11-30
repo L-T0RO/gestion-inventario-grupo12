@@ -166,7 +166,7 @@ function getAllRaw() {
   return movimientosStore.map((m) => ({ ...m }));
 }
 
-module.exports = {
+export default {
   findAll,
   findById,
   create,
