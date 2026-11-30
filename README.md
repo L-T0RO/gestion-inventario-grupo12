@@ -4,10 +4,20 @@ Aplicación web del **Grupo 12** para la **Tecnicatura Universitaria en Programa
 
 ---
 
+## Enlaces del Proyecto (Entregables)
+
+* **Frontend desplegado:** `https://gestion-inventario-grupo12-frontend.onrender.com`
+* **Backend desplegado (API):** `https://gestion-inventario-grupo12-backend.onrender.com/api/v1`
+* **Tablero de tickets:** `https://github.com/users/MaximoMM/projects/1/views/1`
+* **Diagrama Entidad-Relación (DER):** [`docs/DER-Gestion-Inventario.jpg`]
+* **Colección de Postman:** [`docs/postman/Gestion-Inventario-Grupo12.postman_collection.json`]
+
+---
+
 ## Equipo del Grupo 12
 
-* **Lucas Rojas** ( Legajo `22269`): Base del backend, configuración/CORS, contratos de respuesta y documentación técnica; módulo de **Productos y Stock**.
-* **Máximo Martinez Moraes** ( Legajo `22331`): Base del frontend, navegación, acceso/perfil y dashboard; módulo de **Categorías y Administración**.
+* **Lucas Rojas** (Legajo `22269`): Base del backend, configuración/CORS, contratos de respuesta y documentación técnica; módulo de **Productos y Stock**.
+* **Máximo Martinez Moraes** (Legajo `22331`): Base del frontend, navegación, acceso/perfil y dashboard; módulo de **Categorías y Administración**.
 * **Tiago de Rosa Cajarabilla** (Legajo `22850`): Componentes UI compartidos (`DataTable`, `PaginationBar`, `SearchFilterBar`, `ExportReportButton`) y módulo de **Movimientos y Auditoría**.
 
 ---
@@ -31,10 +41,42 @@ Aplicación web del **Grupo 12** para la **Tecnicatura Universitaria en Programa
 ## Arquitectura y stack tecnológico
 
 * **Arquitectura:** Cliente-servidor desacoplada (`frontend/` y `backend/`).
-* **Frontend:** React, con soporte para modo mock (`VITE_USE_MOCKS`) y conexión a la API (`VITE_API_URL`).
+* **Frontend:** React + Vite, con soporte para modo mock (`VITE_USE_MOCK`) y conexión a la API (`VITE_API_BASE_URL`).
 * **Backend:** Node.js + Express bajo prefijo `/api/v1`, con CORS configurado, soporte de `page`, `limit`, `sortBy`, `order` y filtros, y respuesta unificada `{ msg, code, data }` para estados `2xx`, `4xx` y `5xx`.
 * **Datos y evolución:** Datos mock/en memoria durante el prototipo; **Sequelize** + **MySQL** (MySQL Workbench) para persistencia real.
 * **Calidad, pruebas y despliegue:** ESLint (`linter`), variables de entorno documentadas en `sample.env` (con `.env` ignorado por `.gitignore`), colección Postman en `.json`, diagrama Entidad-Relación (`DER`), tablero de tickets, API desplegada en **Render** y frontend desplegado conectado a la API.
+
+---
+
+## Ejecución rápida en local
+
+1. **Backend:**
+   ```bash
+   cd backend
+   cp sample.env .env
+   npm install
+   npm run dev
+   ```
+   Disponible en `http://localhost:3000/api/v1` (más detalle en [`backend/README.md`](./backend/README.md)).
+
+2. **Frontend:**
+   ```bash
+   cd frontend
+   cp sample.env .env
+   npm install
+   npm run dev
+   ```
+   Disponible en `http://localhost:5173` (más detalle en [`frontend/README.md`](./frontend/README.md)).
+
+---
+
+## Usuarios de prueba
+
+| Perfil / Rol | Correo electrónico | Contraseña |
+| :--- | :--- | :--- |
+| **Administrador / Gerente** | `admin@inventario.com` | `Admin123!` |
+| **Operario / Depósito** | `operario@inventario.com` | `Operario123!` |
+| **Vendedor** | `vendedor@inventario.com` | `Vendedor123!` |
 
 ---
 
@@ -81,3 +123,4 @@ gestion-inventario-grupo12/
         ├── services/
         ├── controllers/
         └── routes/
+```
