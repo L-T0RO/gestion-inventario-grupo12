@@ -13,6 +13,13 @@ router.get("/health", (req, res) => {
   );
 });
 
+router.get("/", (req, res) => {
+  res.success(
+    { endpoints: ["/health", "/auth", "/categorias", "/productos", "/movimientos"] },
+    "API Gestión de Inventario - Grupo 12"
+  );
+});
+
 router.use("/auth", authRoutes);
 router.use("/categorias", categoriasRoutes);
 router.use("/productos", productosRoutes);
