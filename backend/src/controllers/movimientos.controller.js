@@ -1,78 +1,78 @@
-const movimientosService = require('../services/movimientos.service');
+import movimientosService from '../services/movimientos.service.js';
 
 function sendResponse(res, statusCode, msg, data = null) {
-return res.status(statusCode).json({
+  return res.status(statusCode).json({
     msg,
     code: statusCode,
     data,
-});
+  });
 }
 
 function handleError(res, err) {
-const statusCode = err.statusCode || 500;
-const msg = statusCode === 500 ? 'Error interno del servidor' : err.message;
-return sendResponse(res, statusCode, msg, null);
+  const statusCode = err.statusCode || 500;
+  const msg = statusCode === 500 ? 'Error interno del servidor' : err.message;
+  return sendResponse(res, statusCode, msg, null);
 }
 
 function getMovimientos(req, res) {
-try {
+  try {
     const resultado = movimientosService.listarMovimientos(req.query);
     return sendResponse(res, 200, 'Ok', resultado);
-} catch (err) {
+  } catch (err) {
     return handleError(res, err);
-}
+  }
 }
 
 function getMovimientoById(req, res) {
-try {
+  try {
     const movimiento = movimientosService.obtenerMovimientoPorId(req.params.id);
     return sendResponse(res, 200, 'Ok', movimiento);
-} catch (err) {
+  } catch (err) {
     return handleError(res, err);
-}
+  }
 }
 
 function getAlertasYResumen(req, res) {
-try {
+  try {
     const resumen = movimientosService.obtenerAlertasYResumen();
     return sendResponse(res, 200, 'Ok', resumen);
-} catch (err) {
+  } catch (err) {
     return handleError(res, err);
-}
+  }
 }
 
 function createMovimiento(req, res) {
-try {
+  try {
     const creado = movimientosService.crearMovimiento(req.body);
     return sendResponse(res, 201, 'Movimiento registrado correctamente', creado);
-} catch (err) {
+  } catch (err) {
     return handleError(res, err);
-}
+  }
 }
 
 function updateMovimiento(req, res) {
-try {
+  try {
     const actualizado = movimientosService.actualizarMovimiento(req.params.id, req.body);
     return sendResponse(res, 200, 'Movimiento actualizado correctamente', actualizado);
-} catch (err) {
+  } catch (err) {
     return handleError(res, err);
-}
+  }
 }
 
 function deleteMovimiento(req, res) {
-try {
+  try {
     const eliminado = movimientosService.eliminarMovimiento(req.params.id);
     return sendResponse(res, 200, 'Movimiento eliminado correctamente', eliminado);
-} catch (err) {
+  } catch (err) {
     return handleError(res, err);
-}
+  }
 }
 
-module.exports = {
-getMovimientos,
-getMovimientoById,
-getAlertasYResumen,
-createMovimiento,
-updateMovimiento,
-deleteMovimiento,
+export default {
+  getMovimientos,
+  getMovimientoById,
+  getAlertasYResumen,
+  createMovimiento,
+  updateMovimiento,
+  deleteMovimiento,
 };
