@@ -1,8 +1,8 @@
 {
   "info": {
-    "_postman_id": "g12-prototipo-productos-stock-2026",
-    "name": "Gestion de Inventario - Grupo 12 (Prototipo Productos y Stock)",
-    "description": "Coleccion de pruebas para el prototipo del Sistema de Gestion de Inventario (Grupo 12). Cubre Health Check y todos los endpoints CRUD, paginacion, ordenamiento, busqueda y filtros de Productos y Stock sobre http://localhost:3000/api/v1.",
+    "_postman_id": "g12-prototipo-inventario-completo-2026",
+    "name": "Gestion de Inventario - Grupo 12 (Prototipo Completo)",
+    "description": "Coleccion de pruebas para el prototipo del Sistema de Gestion de Inventario (Grupo 12). Cubre Health Check, Autenticacion, Categorias (Legajo 22331), Productos (Legajo 22269) y Movimientos (Legajo 22850).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -15,6 +15,16 @@
       "key": "productoId",
       "value": "1",
       "type": "string"
+    },
+    {
+      "key": "categoriaId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "movimientoId",
+      "value": "1",
+      "type": "string"
     }
   ],
   "item": [
@@ -25,252 +35,370 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/health",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "health"
-          ]
-        },
-        "description": "Verifica que la API del prototipo este levantada y respondiendo."
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
       },
       "response": []
     },
     {
-      "name": "Productos - Listar (Paginado y Ordenado)",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/productos?page=1&limit=10&sortBy=id&order=asc",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "productos"
-          ],
-          "query": [
-            {
-              "key": "page",
-              "value": "1"
+      "name": "Autenticacion (Maximo Martinez - 22331)",
+      "item": [
+        {
+          "name": "Auth - Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@inventario.com\",\n  \"password\": \"Admin123!\"\n}"
             },
-            {
-              "key": "limit",
-              "value": "10"
-            },
-            {
-              "key": "sortBy",
-              "value": "id"
-            },
-            {
-              "key": "order",
-              "value": "asc"
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
             }
-          ]
+          },
+          "response": []
         },
-        "description": "Obtiene el listado paginado y ordenado de productos desde mockStore."
-      },
-      "response": []
+        {
+          "name": "Auth - Listar Usuarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "users"]
+            }
+          },
+          "response": []
+        }
+      ]
     },
     {
-      "name": "Productos - Buscar por texto",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/productos?search=teclado&page=1&limit=10",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "productos"
-          ],
-          "query": [
-            {
-              "key": "search",
-              "value": "teclado"
+      "name": "Categorias (Maximo Martinez - 22331)",
+      "item": [
+        {
+          "name": "Categorias - Listar (Paginado y Ordenado)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categorias?page=1&limit=10&sortBy=id&order=asc",
+              "host": ["{{baseUrl}}"],
+              "path": ["categorias"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "sortBy", "value": "id" },
+                { "key": "order", "value": "asc" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Categorias - Buscar y filtrar por estado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categorias?search=Redes&estado=ACTIVAS&page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["categorias"],
+              "query": [
+                { "key": "search", "value": "Redes" },
+                { "key": "estado", "value": "ACTIVAS" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Categorias - Obtener por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categorias/{{categoriaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["categorias", "{{categoriaId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Categorias - Crear categoria",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"CAT-011\",\n  \"nombre\": \"Conectividad y Fibra\",\n  \"descripcion\": \"Patch cords, transceivers y cajas de empalme.\",\n  \"ubicacionDefault\": \"Pasillo A - Estanteria 2\",\n  \"stockMinimoDefault\": 10,\n  \"activa\": true\n}"
             },
-            {
-              "key": "page",
-              "value": "1"
+            "url": {
+              "raw": "{{baseUrl}}/categorias",
+              "host": ["{{baseUrl}}"],
+              "path": ["categorias"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Categorias - Actualizar (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Informática, Redes y Servidores\",\n  \"stockMinimoDefault\": 12,\n  \"activa\": true\n}"
             },
-            {
-              "key": "limit",
-              "value": "10"
+            "url": {
+              "raw": "{{baseUrl}}/categorias/{{categoriaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["categorias", "{{categoriaId}}"]
             }
-          ]
+          },
+          "response": []
         },
-        "description": "Filtra productos por codigo, nombre, descripcion, ubicacion o categoria."
-      },
-      "response": []
+        {
+          "name": "Categorias - Eliminar por ID",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categorias/{{categoriaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["categorias", "{{categoriaId}}"]
+            }
+          },
+          "response": []
+        }
+      ]
     },
     {
-      "name": "Productos - Filtrar solo stock bajo",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/productos?stockBajo=true&page=1&limit=10",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "productos"
-          ],
-          "query": [
-            {
-              "key": "stockBajo",
-              "value": "true"
+      "name": "Productos y Stock (Lucas Rojas - 22269)",
+      "item": [
+        {
+          "name": "Productos - Listar (Paginado y Ordenado)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productos?page=1&limit=10&sortBy=id&order=asc",
+              "host": ["{{baseUrl}}"],
+              "path": ["productos"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "sortBy", "value": "id" },
+                { "key": "order", "value": "asc" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Productos - Buscar por texto",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productos?search=teclado&page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["productos"],
+              "query": [
+                { "key": "search", "value": "teclado" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Productos - Filtrar solo stock bajo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productos?stockBajo=true&page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["productos"],
+              "query": [
+                { "key": "stockBajo", "value": "true" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Productos - Obtener por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productos/{{productoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["productos", "{{productoId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Productos - Crear producto",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"PROD-004\",\n  \"nombre\": \"Auriculares Bluetooth\",\n  \"descripcion\": \"Auriculares con cancelacion de ruido\",\n  \"categoriaId\": 1,\n  \"ubicacion\": \"Estante A3\",\n  \"stockActual\": 2,\n  \"stockMinimo\": 5,\n  \"precioUnitario\": 32000\n}"
             },
-            {
-              "key": "page",
-              "value": "1"
+            "url": {
+              "raw": "{{baseUrl}}/productos",
+              "host": ["{{baseUrl}}"],
+              "path": ["productos"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Productos - Actualizar parcial (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stockActual\": 20,\n  \"ubicacion\": \"Estante A1\"\n}"
             },
-            {
-              "key": "limit",
-              "value": "10"
+            "url": {
+              "raw": "{{baseUrl}}/productos/{{productoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["productos", "{{productoId}}"]
             }
-          ]
+          },
+          "response": []
         },
-        "description": "Devuelve unicamente los productos cuyo stockActual es menor o igual a stockMinimo."
-      },
-      "response": []
-    },
-    {
-      "name": "Productos - Obtener por ID",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/productos/{{productoId}}",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "productos",
-            "{{productoId}}"
-          ]
-        },
-        "description": "Obtiene la ficha o detalle de un producto especifico por su ID."
-      },
-      "response": []
-    },
-    {
-      "name": "Productos - Crear producto",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"codigo\": \"PROD-004\",\n  \"nombre\": \"Auriculares Bluetooth\",\n  \"descripcion\": \"Auriculares con cancelacion de ruido\",\n  \"categoriaId\": 1,\n  \"ubicacion\": \"Estante A3\",\n  \"stockActual\": 2,\n  \"stockMinimo\": 5,\n  \"precioUnitario\": 32000\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "Productos - Reemplazar / Actualizar (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"PROD-001\",\n  \"nombre\": \"Teclado Mecanico RGB Pro\",\n  \"descripcion\": \"Teclado mecanico switch azul retroiluminado\",\n  \"categoriaId\": 1,\n  \"ubicacion\": \"Estante A1\",\n  \"stockActual\": 12,\n  \"stockMinimo\": 5,\n  \"precioUnitario\": 48000\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/productos/{{productoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["productos", "{{productoId}}"]
             }
-          }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "{{baseUrl}}/productos",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "productos"
-          ]
-        },
-        "description": "Crea un nuevo producto en memoria (mockStore) y devuelve estado 201."
-      },
-      "response": []
-    },
-    {
-      "name": "Productos - Actualizar parcial (PATCH)",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"stockActual\": 20,\n  \"ubicacion\": \"Estante A1\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "Productos - Eliminar por ID",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productos/{{productoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["productos", "{{productoId}}"]
             }
-          }
-        },
-        "url": {
-          "raw": "{{baseUrl}}/productos/{{productoId}}",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "productos",
-            "{{productoId}}"
-          ]
-        },
-        "description": "Actualiza parcialmente uno o mas campos de un producto existente."
-      },
-      "response": []
+          },
+          "response": []
+        }
+      ]
     },
     {
-      "name": "Productos - Reemplazar / Actualizar (PUT)",
-      "request": {
-        "method": "PUT",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"codigo\": \"PROD-001\",\n  \"nombre\": \"Teclado Mecanico RGB Pro\",\n  \"descripcion\": \"Teclado mecanico switch azul retroiluminado\",\n  \"categoriaId\": 1,\n  \"ubicacion\": \"Estante A1\",\n  \"stockActual\": 12,\n  \"stockMinimo\": 5,\n  \"precioUnitario\": 48000\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+      "name": "Movimientos y Auditoria (Tiago de Rosa - 22850)",
+      "item": [
+        {
+          "name": "Movimientos - Listar (Paginado y Ordenado)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/movimientos?page=1&limit=10&sortBy=id&order=desc",
+              "host": ["{{baseUrl}}"],
+              "path": ["movimientos"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "sortBy", "value": "id" },
+                { "key": "order", "value": "desc" }
+              ]
             }
-          }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "{{baseUrl}}/productos/{{productoId}}",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "productos",
-            "{{productoId}}"
-          ]
+        {
+          "name": "Movimientos - Obtener por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/movimientos/{{movimientoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["movimientos", "{{movimientoId}}"]
+            }
+          },
+          "response": []
         },
-        "description": "Actualiza los datos de un producto mediante PUT."
-      },
-      "response": []
-    },
-    {
-      "name": "Productos - Eliminar por ID",
-      "request": {
-        "method": "DELETE",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/productos/{{productoId}}",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "productos",
-            "{{productoId}}"
-          ]
+        {
+          "name": "Movimientos - Registrar movimiento",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productoId\": 1,\n  \"productoNombre\": \"Teclado Mecánico RGB\",\n  \"tipo\": \"INGRESO\",\n  \"cantidad\": 10,\n  \"usuarioNombre\": \"Tiago de Rosa Cajarabilla\",\n  \"observacion\": \"Reposicion de proveedor\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/movimientos",
+              "host": ["{{baseUrl}}"],
+              "path": ["movimientos"]
+            }
+          },
+          "response": []
         },
-        "description": "Elimina un producto de mockStore por su ID."
-      },
-      "response": []
+        {
+          "name": "Movimientos - Actualizar (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cantidad\": 15,\n  \"observacion\": \"Cantidad corregida tras conteo fisico\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/movimientos/{{movimientoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["movimientos", "{{movimientoId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Movimientos - Eliminar por ID",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/movimientos/{{movimientoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["movimientos", "{{movimientoId}}"]
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ]
 }
