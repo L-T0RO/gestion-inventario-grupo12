@@ -9,7 +9,7 @@ Aplicación web del **Grupo 12** para la **Tecnicatura Universitaria en Programa
 * **Frontend desplegado:** [https://gestion-inventario-grupo12-frontend.onrender.com](https://gestion-inventario-grupo12-frontend.onrender.com)
 * **Backend desplegado (API):** [https://gestion-inventario-grupo12-backend.onrender.com/api/v1](https://gestion-inventario-grupo12-backend.onrender.com/api/v1)
 * **Tablero de tickets:** [https://github.com/users/MaximoMM/projects/1/views/1](https://github.com/users/MaximoMM/projects/1/views/1)
-* **Diagrama Entidad-Relación (DER):** [`docs/DER-Gestion-Inventario.jpg`](docs/DER-Gestion-Inventario.jpg)
+* **Diagrama Entidad-Relación (DER):** [`docs/DER-Gestion_Inventario.jpg`](docs/DER-Gestion_Inventario.jpg)
 * **Colección de Postman:** [`docs/postman/Gestion-Inventario-Grupo12.postman_collection.json`](docs/postman/Gestion-Inventario-Grupo12.postman_collection.json)
 
 ---
